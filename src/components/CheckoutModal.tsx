@@ -856,7 +856,7 @@ export const CheckoutModal: React.FC = () => {
 
                   <div>
                     <label className="block text-xs font-semibold text-stone-700 mb-1">
-                      Telefonunuz (Takip SMS'i) *
+                      Telefonunuz *
                     </label>
                     <input
                       type="tel"
