@@ -166,7 +166,7 @@ export const Footer: React.FC = () => {
                   }}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  🎗️ Özel Tasarım & Çelenk
+                  🎗️ Çelenk
                 </button>
               </li>
               <li>

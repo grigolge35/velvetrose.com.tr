@@ -49,10 +49,9 @@ export const ProductGrid: React.FC = () => {
     { id: 'yildonumu', label: 'Evlilik Yıldönümü', icon: '💍' },
     { id: 'ask_romantik', label: 'Aşk & Sevgiliye', icon: '❤️' },
     { id: 'yeni_is', label: 'Yeni İş & Tebrik', icon: '💼' },
-    { id: 'ozel_tasarim_celenk', label: 'Özel Tasarım & Çelenk', icon: '🎗️' },
+    { id: 'ozel_tasarim_celenk', label: 'Çelenk', icon: '🎗️' },
     { id: 'gecmis_olsun', label: 'Geçmiş Olsun', icon: '🌿' },
     { id: 'ozur', label: 'Özür Dilerim & Barışma', icon: '🕊️' },
-    { id: 'icimden_geldi', label: 'İçimden Geldi', icon: '✨' },
     { id: 'kampanya', label: 'Kampanyadaki Ürünler', icon: '🏷️' }
   ];
 

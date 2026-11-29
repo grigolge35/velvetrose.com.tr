@@ -88,16 +88,17 @@ export const ProductDetailModal: React.FC = () => {
             <div>
               {/* Category Badges */}
               <div className="flex flex-wrap gap-1.5 mb-2">
-                {(product.categories && product.categories.length > 0 ? product.categories : [product.category]).map(c => {
+                {(product.categories && product.categories.length > 0 ? product.categories : [product.category])
+                  .filter(c => c !== 'icimden_geldi')
+                  .map(c => {
                   const labelMap: Record<string, string> = {
                     dogum_gunu: 'Doğum Günü',
                     yildonumu: 'Evlilik Yıldönümü',
                     ask_romantik: 'Aşk & Sevgiliye',
                     yeni_is: 'Yeni İş & Tebrik',
-                    ozel_tasarim_celenk: 'Özel Tasarım & Çelenk',
+                    ozel_tasarim_celenk: 'Çelenk',
                     gecmis_olsun: 'Geçmiş Olsun',
                     ozur: 'Özür Dilerim & Barışma',
-                    icimden_geldi: 'İçimden Geldi',
                     guller: 'Aşk & Sevgiliye',
                     orkideler: 'Yeni İş & Tebrik',
                     kutuda: 'Evlilik Yıldönümü',

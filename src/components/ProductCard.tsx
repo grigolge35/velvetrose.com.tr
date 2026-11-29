@@ -18,10 +18,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
     yildonumu: 'Evlilik Yıldönümü',
     ask_romantik: 'Aşk & Sevgiliye',
     yeni_is: 'Yeni İş & Tebrik',
-    ozel_tasarim_celenk: 'Özel Tasarım & Çelenk',
+    ozel_tasarim_celenk: 'Çelenk',
     gecmis_olsun: 'Geçmiş Olsun',
     ozur: 'Özür Dilerim & Barışma',
-    icimden_geldi: 'İçimden Geldi',
+    icimden_geldi: 'Buket',
     guller: 'Aşk & Sevgiliye',
     orkideler: 'Yeni İş & Tebrik',
     kutuda: 'Evlilik Yıldönümü',
@@ -95,11 +95,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <div className="flex items-center gap-1.5 sm:gap-2 text-[10px] sm:text-xs text-stone-500 mb-1 sm:mb-1.5 flex-wrap">
           <span className="font-medium text-stone-600 uppercase tracking-wider text-[9px] sm:text-[11px] truncate max-w-full sm:max-w-[220px]" title={
             product.categories && product.categories.length > 0
-              ? product.categories.map(c => categoryNames[c] || c).join(', ')
+              ? product.categories.filter(c => c !== 'icimden_geldi').map(c => categoryNames[c] || c).join(', ')
               : (categoryNames[product.category] || 'Buket')
           }>
             {product.categories && product.categories.length > 0
-              ? product.categories.map(c => categoryNames[c] || c).join(' · ')
+              ? (product.categories.filter(c => c !== 'icimden_geldi').map(c => categoryNames[c] || c).join(' · ') || 'Buket')
               : (categoryNames[product.category] || 'Buket')}
           </span>
           {product.stemCount && (

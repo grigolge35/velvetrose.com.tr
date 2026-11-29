@@ -37,7 +37,7 @@ const CATEGORY_STORIES: CategoryStoryItem[] = [
   },
   {
     id: 'ozel_tasarim_celenk',
-    label: 'Özel Tasarım & Çelenk',
+    label: 'Çelenk',
     image: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=400&q=80',
   },
   {
@@ -49,11 +49,6 @@ const CATEGORY_STORIES: CategoryStoryItem[] = [
     id: 'ozur',
     label: 'Özür & Barışma',
     image: 'https://images.pexels.com/photos/39243788/pexels-photo-39243788.jpeg?auto=compress&cs=tinysrgb&w=400',
-  },
-  {
-    id: 'icimden_geldi',
-    label: 'İçimden Geldi',
-    image: 'https://images.pexels.com/photos/30020993/pexels-photo-30020993.jpeg?auto=compress&cs=tinysrgb&w=400',
   },
   {
     id: 'kampanya',

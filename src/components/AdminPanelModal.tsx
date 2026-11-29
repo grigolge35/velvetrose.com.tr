@@ -10,10 +10,9 @@ const FLOWER_CATEGORIES: { id: FlowerCategory; label: string; icon: string; desc
   { id: 'yildonumu', label: 'Evlilik Yıldönümü', icon: '💕', desc: 'Evlilik yıldönümü & romantik jestler' },
   { id: 'ask_romantik', label: 'Aşk & Sevgiliye', icon: '❤️', desc: 'Kırmızı güller ve tutkulu tasarımlar' },
   { id: 'yeni_is', label: 'Yeni İş & Tebrik', icon: '💼', desc: 'Ofis, terfi ve başarı tebriği' },
-  { id: 'ozel_tasarim_celenk', label: 'Özel Tasarım & Çelenk', icon: '🏛️', desc: 'Açılış, düğün, taziye/cenaze çelenkleri ve VIP ferforje' },
+  { id: 'ozel_tasarim_celenk', label: 'Çelenk', icon: '🏛️', desc: 'Açılış, düğün ve taziye/cenaze çelenkleri' },
   { id: 'gecmis_olsun', label: 'Geçmiş Olsun', icon: '🌿', desc: 'Moral, enerji ve şifa çiçekleri' },
   { id: 'ozur', label: 'Özür Dilerim & Barışma', icon: '🕊️', desc: 'Gönül alma ve af dileme jestleri' },
-  { id: 'icimden_geldi', label: 'İçimden Geldi', icon: '✨', desc: 'Sebepsiz içten gelen tatlı sürprizler' },
 ];
 
 const CATEGORY_NAMES_MAP: Record<FlowerCategory, string> = {
@@ -21,7 +20,7 @@ const CATEGORY_NAMES_MAP: Record<FlowerCategory, string> = {
   yildonumu: 'Evlilik Yıldönümü',
   ask_romantik: 'Aşk & Sevgiliye',
   yeni_is: 'Yeni İş & Tebrik',
-  ozel_tasarim_celenk: 'Özel Tasarım & Çelenk',
+  ozel_tasarim_celenk: 'Çelenk',
   gecmis_olsun: 'Geçmiş Olsun',
   ozur: 'Özür Dilerim & Barışma',
   icimden_geldi: 'İçimden Geldi',
