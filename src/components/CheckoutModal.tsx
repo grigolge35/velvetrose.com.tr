@@ -279,7 +279,7 @@ export const CheckoutModal: React.FC = () => {
               userPhone: senderPhone.trim() || '05000000000',
               noInstallment: paymentSettings.paytr.installmentEnabled ? 0 : 1,
               maxInstallment: paymentSettings.paytr.maxInstallments || 6,
-              testMode: paymentSettings.paytr.testMode,
+              testMode: false,
               origin: window.location.origin
             })
           });

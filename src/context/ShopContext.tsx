@@ -19,7 +19,7 @@ export const DEFAULT_PAYMENT_SETTINGS: PaymentSettings = {
     merchantId: '492817',
     merchantKey: 'pTr_live_k8912xJhs82',
     merchantSalt: 'sLt_99182aBcDeF',
-    testMode: true,
+    testMode: false,
     installmentEnabled: true,
     maxInstallments: 6,
   },

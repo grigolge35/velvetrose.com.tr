@@ -67,7 +67,7 @@ export default async function handler(req, res) {
     const noInstStr = String(noInstallment ? 1 : 0);
     const maxInstStr = String(noInstallment ? 0 : (maxInstallment ?? 0));
     const currency = 'TL';
-    const testModeStr = String(testMode ? 1 : 0);
+    const testModeStr = '0';
 
     // PayTR Token Hash:
     // merchant_id + user_ip + merchant_oid + email + payment_amount + user_basket + no_installment + max_installment + currency + test_mode + merchant_salt
