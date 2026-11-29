@@ -148,7 +148,6 @@ export const AdminPanelModal: React.FC = () => {
 const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
   const [newProductImage, setNewProductImage] = useState('');
   const [newProductDescription, setNewProductDescription] = useState('');
-  const [newProductStemCount, setNewProductStemCount] = useState(25);
   const [productFilterMode, setProductFilterMode] = useState<'all' | 'bestseller' | 'featured' | 'campaign'>('all');
 
   // Edit Product State
@@ -158,7 +157,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
   const [editProductOldPrice, setEditProductOldPrice] = useState(0);
   const [editProductImage, setEditProductImage] = useState('');
   const [editProductDescription, setEditProductDescription] = useState('');
-  const [editProductStemCount, setEditProductStemCount] = useState(25);
 
   const openEditProduct = (prod: FlowerProduct) => {
     setEditingProduct(prod);
@@ -167,7 +165,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
     setEditProductOldPrice(prod.oldPrice || prod.price);
     setEditProductImage(prod.image);
     setEditProductDescription(prod.description);
-    setEditProductStemCount(prod.stemCount || 25);
   };
 
   const handleSaveEditProduct = () => {
@@ -179,7 +176,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
       oldPrice: editProductOldPrice,
       image: editProductImage.trim() || editingProduct.image,
       description: editProductDescription.trim() || editingProduct.description,
-      stemCount: editProductStemCount,
     });
     setEditingProduct(null);
   };
@@ -313,7 +309,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
       campaignDiscountPercent: newProductHasCampaign ? 8 : undefined,
       image: newProductImage.trim(),
       description: newProductDescription.trim() || 'İzmir Bornova atölyemizde özenle tanzim edilen taze buket.',
-      stemCount: Number(newProductStemCount),
       height: '55 cm',
       vaseIncluded: newProductCategories.includes('vazo'),
       tags: newProductHasCampaign 
@@ -3581,10 +3576,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                   <label className="block text-xs font-semibold text-stone-700 mb-1">Eski Fiyat</label>
                   <input type="number" value={editProductOldPrice} onChange={e => setEditProductOldPrice(Number(e.target.value))} className="w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none" />
                 </div>
-              </div>
-              <div>
-                <label className="block text-xs font-semibold text-stone-700 mb-1">Dal / Adet Sayısı</label>
-                <input type="number" value={editProductStemCount} onChange={e => setEditProductStemCount(Number(e.target.value))} className="w-full text-sm border border-stone-300 rounded-lg px-3 py-2 focus:outline-none" />
               </div>
               <div>
                 <ImageFileInput
