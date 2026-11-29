@@ -81,7 +81,7 @@ export const ProductDetailModal: React.FC = () => {
             {product.hasCampaign ? (
               <span className="absolute top-3 left-3 bg-rose-700 text-white text-[11px] font-semibold px-2.5 py-1 rounded shadow-md tracking-wide flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-200 animate-pulse"></span>
-                <span>🏷️ Kısa Süreli Kampanyalı Ürün (-%20)</span>
+                <span>🏷️ Kısa Süreli Kampanyalı Ürün (-%8)</span>
               </span>
             ) : product.isBestSeller ? (
               <span className="absolute top-3 left-3 bg-stone-900/90 text-white text-[11px] font-medium px-2.5 py-1 rounded">
@@ -144,7 +144,7 @@ export const ProductDetailModal: React.FC = () => {
                 )}
                 {product.hasCampaign && (
                   <span className="text-xs text-rose-700 font-bold bg-rose-50 border border-rose-200 px-2 py-0.5 rounded">
-                    %20 İskonto Uygulandı
+                    %8 İskonto Uygulandı
                   </span>
                 )}
                 <span className="text-xs text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded">

@@ -297,7 +297,7 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
     }
 
     const originalBase = Number(newProductPrice);
-    const finalPrice = newProductHasCampaign ? Math.round(originalBase * 0.8) : originalBase;
+    const finalPrice = newProductHasCampaign ? Math.round(originalBase * 0.92) : originalBase;
     const finalOldPrice = newProductHasCampaign ? originalBase : (Number(newProductOldPrice) || undefined);
     const primaryCategory = newProductCategories[0];
 
@@ -310,7 +310,7 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
       oldPrice: finalOldPrice,
       originalPrice: newProductHasCampaign ? originalBase : undefined,
       hasCampaign: newProductHasCampaign,
-      campaignDiscountPercent: newProductHasCampaign ? 20 : undefined,
+      campaignDiscountPercent: newProductHasCampaign ? 8 : undefined,
       image: newProductImage.trim(),
       description: newProductDescription.trim() || 'İzmir Bornova atölyemizde özenle tanzim edilen taze buket.',
       stemCount: Number(newProductStemCount),
@@ -1551,7 +1551,7 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                           />
                           <span className="text-xs font-bold text-rose-900 flex items-center gap-1.5">
                             <Percent className="w-3.5 h-3.5 text-rose-700" />
-                            <span>Bu Üründe Kampanya Aktif Et (%20 İskonto Uygula)</span>
+                            <span>Bu Üründe Kampanya Aktif Et (%8 İskonto Uygula)</span>
                           </span>
                         </label>
                         {newProductHasCampaign && (
@@ -1564,15 +1564,15 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                       {newProductHasCampaign ? (
                         <div className="mt-2 text-[11px] text-rose-800 bg-white/90 p-2.5 rounded-lg border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
                           <span>
-                            ✓ Kampanya uygulandı: Normal fiyat <strong>{newProductPrice} ₺</strong> iken müşteriye <strong>%20 iskonto ile {Math.round(newProductPrice * 0.8)} ₺</strong> olarak sunulacaktır.
+                            ✓ Kampanya uygulandı: Normal fiyat <strong>{newProductPrice} ₺</strong> iken müşteriye <strong>%8 iskonto ile {Math.round(newProductPrice * 0.92)} ₺</strong> olarak sunulacaktır.
                           </span>
                           <span className="text-emerald-700 font-semibold shrink-0 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                            Kazanç: {Math.round(newProductPrice * 0.2)} ₺ İndirim
+                            Kazanç: {Math.round(newProductPrice * 0.08)} ₺ İndirim
                           </span>
                         </div>
                       ) : (
                         <p className="text-[11px] text-stone-500 mt-1">
-                          Bu seçeneği işaretlediğinizde ürün fiyatına otomatik %20 iskonto uygulanır ve üründe <strong>"Kısa Süreli Kampanyalı Ürün"</strong> etiketi belirir.
+                          Bu seçeneği işaretlediğinizde ürün fiyatına otomatik %8 iskonto uygulanır ve üründe <strong>"Kısa Süreli Kampanyalı Ürün"</strong> etiketi belirir.
                         </p>
                       )}
                     </div>
@@ -1746,7 +1746,7 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                         />
                         {prod.hasCampaign && (
                           <span className="absolute bottom-0 inset-x-0 bg-rose-700 text-white text-[9px] font-bold text-center py-0.2">
-                            %20 İNDİRİM
+                            %8 İNDİRİM
                           </span>
                         )}
                       </div>
@@ -1834,11 +1834,11 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                             ? 'bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300'
                             : 'bg-stone-100 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-stone-700 border-stone-300'
                         }`}
-                        title={prod.hasCampaign ? "Kampanyayı sonlandır" : "Bu üründe %20 kampanya aktif et"}
+                        title={prod.hasCampaign ? "Kampanyayı sonlandır" : "Bu üründe %8 kampanya aktif et"}
                       >
                         <Percent className="w-3.5 h-3.5" />
                         <span>
-                          {prod.hasCampaign ? 'Kampanyayı Kapat' : 'Kampanya (%20)'}
+                          {prod.hasCampaign ? 'Kampanyayı Kapat' : 'Kampanya (%8)'}
                         </span>
                       </button>
 

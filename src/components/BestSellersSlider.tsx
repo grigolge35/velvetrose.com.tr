@@ -187,7 +187,7 @@ export const BestSellersSlider: React.FC = () => {
                   </span>
                   {prod.hasCampaign && (
                     <span className="bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-md flex items-center gap-1">
-                      <span>🏷️ %20 İndirim</span>
+                      <span>🏷️ %8 İndirim</span>
                     </span>
                   )}
                 </div>

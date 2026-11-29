@@ -66,7 +66,7 @@ export const ProductGrid: React.FC = () => {
   // Popularity and Sorting options (including Kampanyadaki Ürünler)
   const popularityOptions = [
     { id: 'all', label: 'Varsayılan Sıralama' },
-    { id: 'campaign', label: '🏷️ Kampanyadaki Ürünler (%20 İndirimli)' },
+    { id: 'campaign', label: '🏷️ Kampanyadaki Ürünler (%8 İndirimli)' },
     { id: 'bestsellers', label: 'En Popüler / Çok Satanlar' },
     { id: 'top_rated', label: 'En Yüksek Puanlılar (5.0★)' },
     { id: 'price_asc', label: 'Fiyat: Düşükten Yükseğe' },

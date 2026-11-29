@@ -781,8 +781,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
           return { ...p, hasCampaign: false, price: restoredPrice, oldPrice: undefined, originalPrice: undefined, campaignDiscountPercent: undefined };
         } else {
           const basePrice = p.price;
-          const discounted = Math.round(basePrice * 0.8);
-          return { ...p, hasCampaign: true, originalPrice: basePrice, oldPrice: basePrice, price: discounted, campaignDiscountPercent: 20 };
+          const discounted = Math.round(basePrice * 0.92);
+          return { ...p, hasCampaign: true, originalPrice: basePrice, oldPrice: basePrice, price: discounted, campaignDiscountPercent: 8 };
         }
       });
       const changed = updated.find(p => p.id === productId);

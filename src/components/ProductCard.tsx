@@ -50,7 +50,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             <span className="w-1.5 h-1.5 rounded-full bg-rose-200 animate-pulse hidden sm:inline-block"></span>
             <span className="hidden sm:inline">Kısa Süreli Kampanyalı Ürün</span>
             <span className="sm:hidden">Kampanya</span>
-            <span className="bg-white/20 text-white text-[9px] sm:text-[10px] px-1 py-0.2 rounded font-bold">-%20</span>
+            <span className="bg-white/20 text-white text-[9px] sm:text-[10px] px-1 py-0.2 rounded font-bold">-%8</span>
           </div>
         ) : product.isBestSeller ? (
           <div className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-stone-900/90 backdrop-blur-xs text-white text-[10px] sm:text-[11px] font-medium px-1.5 sm:px-2 py-0.5 rounded tracking-wide">
@@ -154,7 +154,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               )}
               {product.hasCampaign && (
                 <span className="text-[9px] sm:text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200 px-1 py-0.2 rounded">
-                  -%20
+                  -%8
                 </span>
               )}
             </div>

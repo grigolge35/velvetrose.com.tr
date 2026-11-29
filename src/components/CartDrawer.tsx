@@ -111,7 +111,7 @@ export const CartDrawer: React.FC = () => {
                         )}
                         {item.product.hasCampaign && (
                           <span className="text-[10px] font-bold bg-rose-100 text-rose-700 px-1 py-0.2 rounded border border-rose-200">
-                            -%20
+                            -%8
                           </span>
                         )}
                       </div>

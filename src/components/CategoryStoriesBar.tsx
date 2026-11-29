@@ -54,7 +54,7 @@ const CATEGORY_STORIES: CategoryStoryItem[] = [
     id: 'kampanya',
     label: 'Kampanyadaki Ürünler',
     image: 'https://images.unsplash.com/photo-1582794543139-8ac9cb0f7b11?auto=format&fit=crop&w=400&q=80',
-    badge: '-%20',
+    badge: '-%8',
   },
 ];
 

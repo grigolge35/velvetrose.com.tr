@@ -26,7 +26,7 @@ export const Navbar: React.FC = () => {
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
             <span>İzmir geneline bugün 19:30’a kadar verilen siparişlerde aynı gün teslimat garantisi!</span>
             <span aria-hidden="true" className="text-stone-500 hidden md:inline">·</span>
-            <span className="text-rose-300 font-semibold hidden md:inline">🏷️ Seçili çiçeklerde kısa süreli %20 kampanya fırsatı!</span>
+            <span className="text-rose-300 font-semibold hidden md:inline">🏷️ Seçili çiçeklerde kısa süreli %8 kampanya fırsatı!</span>
           </div>
           <button
             onClick={() => setShowPromo(false)}
