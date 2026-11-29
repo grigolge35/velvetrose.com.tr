@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
-import { FlowerProduct, ExtraGift, CartItem, Order, SelectedGift, OrderStatus, Article, PaymentSettings, ActivePaymentGateway, IzmirDistrict } from '../types';
+import { FlowerProduct, ExtraGift, CartItem, Order, SelectedGift, OrderStatus, Article, PaymentSettings, ActivePaymentGateway, IzmirDistrict, GoogleAdsSettings } from '../types';
 import { INITIAL_PRODUCTS } from '../data/initialProducts';
 import { INITIAL_EXTRA_GIFTS } from '../data/initialGifts';
 import { IZMIR_DISTRICTS } from '../data/izmirDistricts';
 import { db } from '../lib/firebase';
+import { initGoogleTag, trackGooglePurchase } from '../lib/googleAds';
 import {
   collection, doc, setDoc, deleteDoc, onSnapshot, writeBatch, getDoc, getDocs
 } from 'firebase/firestore';
@@ -85,6 +86,10 @@ interface ShopContextType {
   paymentSettings: PaymentSettings;
   updatePaymentSettings: (settings: PaymentSettings) => void;
   setActiveGateway: (gateway: ActivePaymentGateway) => void;
+
+  // Google Ads & Analytics
+  googleAdsSettings: GoogleAdsSettings;
+  updateGoogleAdsSettings: (settings: GoogleAdsSettings) => void;
 
   // Favorites
   favorites: string[];
@@ -394,6 +399,46 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
   };
 
+  // Google Ads & Analytics State
+  const [googleAdsSettings, setGoogleAdsSettings] = useState<GoogleAdsSettings>(() => {
+    try {
+      const saved = localStorage.getItem('velvet_google_ads_settings');
+      if (saved) return JSON.parse(saved);
+    } catch { /* ignore */ }
+    return { enabled: false, adsId: '', conversionLabel: '', ga4Id: '' };
+  });
+
+  useEffect(() => {
+    const unsubAds = onSnapshot(
+      doc(db, 'settings', 'googleAds'),
+      (snap) => {
+        if (snap.exists()) {
+          const data = snap.data() as GoogleAdsSettings;
+          setGoogleAdsSettings(data);
+          try {
+            localStorage.setItem('velvet_google_ads_settings', JSON.stringify(data));
+          } catch { /* ignore */ }
+        }
+      },
+      (err) => console.warn('Google Ads ayarları okunamadı:', err.message)
+    );
+    return () => unsubAds();
+  }, []);
+
+  useEffect(() => {
+    initGoogleTag(googleAdsSettings);
+  }, [googleAdsSettings]);
+
+  const updateGoogleAdsSettings = (newSettings: GoogleAdsSettings) => {
+    const clean = cleanForFirestore(newSettings);
+    setGoogleAdsSettings(clean);
+    try {
+      localStorage.setItem('velvet_google_ads_settings', JSON.stringify(clean));
+    } catch { /* ignore */ }
+    setDoc(doc(db, 'settings', 'googleAds'), clean)
+      .catch(err => console.error('Google Ads ayarları Firestore hatası:', err));
+  };
+
   // Delivery Districts / Zones State (Aktif / Kapalı Bölgeler Yönetimi)
   const [districts, setDistricts] = useState<IzmirDistrict[]>(() => {
     try {
@@ -682,6 +727,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     clearCart();
     setActiveTrackingOrder(newOrder);
     setActiveModal('order_tracking');
+    trackGooglePurchase(googleAdsSettings, newOrder.id, newOrder.totalAmount);
     return newOrder;
   };
 
@@ -923,6 +969,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         paymentSettings,
         updatePaymentSettings,
         setActiveGateway,
+        googleAdsSettings,
+        updateGoogleAdsSettings,
         favorites,
         toggleFavorite,
         isFavorite,

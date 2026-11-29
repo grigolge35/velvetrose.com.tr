@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { X, Star, Gift, ShieldCheck, Heart, CreditCard } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { SafeImage } from './SafeImage';
@@ -7,6 +7,51 @@ import { PaytrInstallmentTable } from './PaytrInstallmentTable';
 export const ProductDetailModal: React.FC = () => {
   const { selectedProductDetail, setSelectedProductDetail, startAddToCart, toggleFavorite, isFavorite } = useShop();
   const installmentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const existing = document.getElementById('dynamic-product-jsonld');
+    if (existing) existing.remove();
+
+    if (!selectedProductDetail) return;
+
+    const p = selectedProductDetail;
+    const imageUrl = p.image?.startsWith('http')
+      ? p.image
+      : p.image?.startsWith('/')
+        ? `https://velvetrose.com.tr${p.image}`
+        : `https://velvetrose.com.tr/api/product-image?id=${encodeURIComponent(p.id)}`;
+
+    const jsonLd = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      image: imageUrl,
+      description: p.description || p.name,
+      sku: p.id,
+      brand: {
+        '@type': 'Brand',
+        name: 'Velvet Rose'
+      },
+      offers: {
+        '@type': 'Offer',
+        url: `https://velvetrose.com.tr/?urun=${encodeURIComponent(p.id)}`,
+        priceCurrency: 'TRY',
+        price: p.price.toFixed(2),
+        availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition'
+      }
+    };
+
+    const script = document.createElement('script');
+    script.id = 'dynamic-product-jsonld';
+    script.type = 'application/ld+json';
+    script.textContent = JSON.stringify(jsonLd);
+    document.head.appendChild(script);
+
+    return () => {
+      script.remove();
+    };
+  }, [selectedProductDetail]);
 
   if (!selectedProductDetail) {
     return null;

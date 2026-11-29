@@ -4,6 +4,7 @@
   "outputDirectory": "dist",
   "framework": "vite",
   "rewrites": [
+    { "source": "/google-feed.xml", "destination": "/api/google-feed" },
     { "source": "/((?!api/).*)", "destination": "/index.html" }
   ]
 }

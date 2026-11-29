@@ -22,7 +22,19 @@ import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { ScrollNavButtons } from './components/ScrollNavButtons';
 
 function AppContent() {
-  const { setActiveModal, placeOrder } = useShop();
+  const { setActiveModal, placeOrder, products, setSelectedProductDetail } = useShop();
+
+  useEffect(() => {
+    // Google Ads / Merchant Center ürün bağlantısı (?urun=ID) desteği
+    const params = new URLSearchParams(window.location.search);
+    const productId = params.get('urun');
+    if (productId && products.length > 0) {
+      const matched = products.find((p) => p.id === productId);
+      if (matched) {
+        setSelectedProductDetail(matched);
+      }
+    }
+  }, [products, setSelectedProductDetail]);
 
   useEffect(() => {
     // PayTR ödeme dönüşü kontrolü (?payment=success veya ?payment=failed)

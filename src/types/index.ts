@@ -145,6 +145,13 @@ export interface PaymentSettings {
   bankTransfer: BankTransferConfig;
 }
 
+export interface GoogleAdsSettings {
+  enabled: boolean;
+  adsId: string;
+  conversionLabel: string;
+  ga4Id: string;
+}
+
 export interface Article {
   id: string;
   title: string;

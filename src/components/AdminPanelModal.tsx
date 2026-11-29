@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { X, Plus, Trash2, Edit3, Package, Gift, ShoppingBag, Truck, Check, RotateCcw, Tag, Percent, Sparkles, Flame, CreditCard, ShieldCheck, CheckCircle2, Building, RefreshCw, Key, Lock, ArrowRight, Sliders, Printer, Copy, Phone, MessageCircle, MapPin, ExternalLink, ChevronDown, ChevronUp, FileText, Search, UserCheck, Calendar, Clock, AlertTriangle, Eye, CheckCheck, Heart, Crown } from 'lucide-react';
+import { X, Plus, Trash2, Edit3, Package, Gift, ShoppingBag, Truck, Check, RotateCcw, Tag, Percent, Sparkles, Flame, CreditCard, ShieldCheck, CheckCircle2, Building, RefreshCw, Key, Lock, ArrowRight, Sliders, Printer, Copy, Phone, MessageCircle, MapPin, ExternalLink, ChevronDown, ChevronUp, FileText, Search, UserCheck, Calendar, Clock, AlertTriangle, Eye, CheckCheck, Heart, Crown, TrendingUp, Download } from 'lucide-react';
 import { useShop, DEFAULT_PAYMENT_SETTINGS } from '../context/ShopContext';
-import { FlowerProduct, ExtraGift, OrderStatus, FlowerCategory, PaymentSettings, ActivePaymentGateway, Order } from '../types';
+import { FlowerProduct, ExtraGift, OrderStatus, FlowerCategory, PaymentSettings, ActivePaymentGateway, Order, GoogleAdsSettings } from '../types';
 import { SafeImage } from './SafeImage';
 import { ImageFileInput } from './ImageFileInput';
 
@@ -58,10 +58,21 @@ export const AdminPanelModal: React.FC = () => {
     paymentSettings,
     updatePaymentSettings,
     setActiveGateway,
+    googleAdsSettings,
+    updateGoogleAdsSettings,
     resetToDefaults
   } = useShop();
 
-  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'gifts' | 'delivery' | 'payment'>('orders');
+  const [activeTab, setActiveTab] = useState<'orders' | 'products' | 'gifts' | 'delivery' | 'payment' | 'google_ads'>('orders');
+
+  // Google Ads Form States
+  const [adsForm, setAdsForm] = useState<GoogleAdsSettings>(googleAdsSettings);
+  const [adsSavedNotice, setAdsSavedNotice] = useState(false);
+  const [feedCopiedNotice, setFeedCopiedNotice] = useState(false);
+
+  useEffect(() => {
+    setAdsForm(googleAdsSettings);
+  }, [googleAdsSettings]);
 
   // Delivery Zones Tab States
   const [districtSearchTerm, setDistrictSearchTerm] = useState('');
@@ -610,6 +621,24 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
               <span>Ödeme & POS</span>
               <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 uppercase">
                 {paymentSettings.activeGateway === 'paytr' ? 'PayTR ✓' : 'Ziraat ✓'}
+              </span>
+            </button>
+
+            {/* Tab: Google Ads & Alışveriş */}
+            <button
+              onClick={() => setActiveTab('google_ads')}
+              className={`flex-shrink-0 flex items-center gap-2 py-3.5 px-4 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+                activeTab === 'google_ads'
+                  ? 'border-blue-700 text-blue-800 bg-blue-50/50'
+                  : 'border-transparent text-stone-500 hover:text-stone-800 hover:bg-stone-50'
+              }`}
+            >
+              <TrendingUp className="w-3.5 h-3.5 shrink-0 text-blue-600" />
+              <span>Google Ads & Feed</span>
+              <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+                googleAdsSettings.enabled ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-100 text-blue-800'
+              }`}>
+                {googleAdsSettings.enabled ? 'Aktif ✓' : 'XML Hazır'}
               </span>
             </button>
           </div>
@@ -3055,6 +3084,175 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                 </div>
               )}
 
+            </div>
+          )}
+
+          {/* TAB 6: GOOGLE ADS & MERCHANT CENTER FEED */}
+          {activeTab === 'google_ads' && (
+            <div className="space-y-6">
+              {/* Feed Card */}
+              <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-2xs space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full mb-1.5">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                      <span>Google Merchant Center Canlı Ürün Akışı</span>
+                    </div>
+                    <h3 className="text-base font-bold text-stone-900">
+                      Google Alışveriş (Shopping) & Performance Max XML Feed
+                    </h3>
+                    <p className="text-xs text-stone-500 mt-0.5">
+                      Sitenizdeki tüm <strong>{products.length} ürün</strong> güncel fiyatları, kampanyaları, stok durumu ve görselleriyle otomatik olarak bu adreste yayınlanır.
+                    </p>
+                  </div>
+                  <a
+                    href="https://velvetrose.com.tr/google-feed.xml"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-stone-900 hover:bg-stone-800 text-white text-xs font-semibold rounded-xl transition-colors shrink-0"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>Feed&apos;i Aç</span>
+                  </a>
+                </div>
+
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-stone-50 p-3 rounded-xl border border-stone-200">
+                  <code className="flex-1 text-xs font-mono text-stone-800 break-all select-all">
+                    https://velvetrose.com.tr/google-feed.xml
+                  </code>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        navigator.clipboard.writeText('https://velvetrose.com.tr/google-feed.xml');
+                        setFeedCopiedNotice(true);
+                        setTimeout(() => setFeedCopiedNotice(false), 2500);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    >
+                      {feedCopiedNotice ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                      <span>{feedCopiedNotice ? 'Kopyalandı!' : 'Linki Kopyala'}</span>
+                    </button>
+                    <a
+                      href="/api/google-feed"
+                      download="velvetrose-google-feed.xml"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 text-xs font-semibold rounded-lg transition-colors cursor-pointer"
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      <span>XML İndir</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Conversion Tracking Settings Card */}
+              <div className="bg-white rounded-2xl border border-stone-200 p-5 shadow-2xs space-y-4">
+                <div className="flex items-center justify-between gap-3 border-b border-stone-100 pb-3">
+                  <div>
+                    <h3 className="text-sm font-bold text-stone-900">
+                      Google Ads Dönüşüm Takibi & Analytics (gtag.js)
+                    </h3>
+                    <p className="text-xs text-stone-500 mt-0.5">
+                      Reklamlardan gelen siparişleri ve ciroyu Google Ads panelinizde otomatik ölçmek için kimliklerinizi girin.
+                    </p>
+                  </div>
+                  <label className="flex items-center gap-2 cursor-pointer select-none bg-stone-50 px-3 py-1.5 rounded-lg border border-stone-200">
+                    <input
+                      type="checkbox"
+                      checked={adsForm.enabled}
+                      onChange={(e) => setAdsForm(prev => ({ ...prev, enabled: e.target.checked }))}
+                      className="w-4 h-4 rounded text-blue-600 focus:ring-blue-500 cursor-pointer"
+                    />
+                    <span className="text-xs font-bold text-stone-800">
+                      {adsForm.enabled ? 'Takip Aktif' : 'Takip Pasif'}
+                    </span>
+                  </label>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      Google Ads Kimliği (Conversion ID)
+                    </label>
+                    <input
+                      type="text"
+                      value={adsForm.adsId}
+                      onChange={(e) => setAdsForm(prev => ({ ...prev, adsId: e.target.value }))}
+                      placeholder="Örn: AW-1234567890"
+                      className="w-full text-xs bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-stone-900 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      Satın Alma Dönüşüm Etiketi (Label)
+                    </label>
+                    <input
+                      type="text"
+                      value={adsForm.conversionLabel}
+                      onChange={(e) => setAdsForm(prev => ({ ...prev, conversionLabel: e.target.value }))}
+                      placeholder="Örn: xYzAbCdEfGh"
+                      className="w-full text-xs bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-stone-900 font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-semibold text-stone-700 mb-1">
+                      Google Analytics 4 (Opsiyonel)
+                    </label>
+                    <input
+                      type="text"
+                      value={adsForm.ga4Id}
+                      onChange={(e) => setAdsForm(prev => ({ ...prev, ga4Id: e.target.value }))}
+                      placeholder="Örn: G-XXXXXXXXXX"
+                      className="w-full text-xs bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-stone-900 font-mono"
+                    />
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between pt-2">
+                  {adsSavedNotice ? (
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700">
+                      <CheckCircle2 className="w-4 h-4" />
+                      Google Ads ayarları kaydedildi ve tüm sitede aktifleşti!
+                    </span>
+                  ) : (
+                    <span className="text-[11px] text-stone-400">
+                      Sipariş tamamlandığında TRY tutarı ile otomatik conversion eventi gönderilir.
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      updateGoogleAdsSettings(adsForm);
+                      setAdsSavedNotice(true);
+                      setTimeout(() => setAdsSavedNotice(false), 3000);
+                    }}
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl transition-colors cursor-pointer"
+                  >
+                    Ayarları Kaydet
+                  </button>
+                </div>
+              </div>
+
+              {/* Setup Guide Card */}
+              <div className="bg-blue-50/60 rounded-2xl border border-blue-200 p-5 space-y-2.5 text-xs text-stone-700">
+                <h4 className="font-bold text-blue-950 text-sm">
+                  Google Ads&apos;te Ürün Reklamı Başlatma Adımları
+                </h4>
+                <ol className="list-decimal list-inside space-y-1.5 leading-relaxed">
+                  <li>
+                    <strong>merchants.google.com</strong> adresinden <strong>Google Merchant Center</strong> hesabı açın ve işletme olarak <strong>velvetrose.com.tr</strong> alan adını doğrulayın.
+                  </li>
+                  <li>
+                    Merchant Center menüsünden <strong>Ürünler &gt; Feed&apos;ler &gt; Ürün kaynağı ekle</strong> adımında <strong>&ldquo;Bir dosyadan ürün ekle&rdquo;</strong> seçeneğini seçip yukarıdaki <code>https://velvetrose.com.tr/google-feed.xml</code> adresini yapıştırın (günlük otomatik güncelleme).
+                  </li>
+                  <li>
+                    Her ürün linki (<code>?urun=...</code>) doğrudan o çiçeğin fiyatını, fotoğrafını ve Schema.org bilgisini açtığı için Google ürün onayından sorunsuz geçer.
+                  </li>
+                  <li>
+                    Merchant Center ile <strong>Google Ads</strong> hesabınızı bağlayın ve <strong>Alışveriş (Shopping)</strong> veya <strong>Maksimum Performans (Performance Max)</strong> kampanyası oluşturarak tüm ürünlerinize reklam verin.
+                  </li>
+                </ol>
+              </div>
             </div>
           )}
 
