@@ -224,11 +224,6 @@ export const BestSellersSlider: React.FC = () => {
                       <span className="ml-1 text-stone-800 text-[11px] tabular-nums">{prod.rating}</span>
                       <span className="text-stone-400 text-[10px] ml-1 font-normal">({prod.reviewsCount})</span>
                     </div>
-                    {prod.stemCount && (
-                      <span className="text-[10px] font-semibold text-rose-800 bg-rose-50 px-1.5 py-0.2 rounded border border-rose-200">
-                        {prod.stemCount} Dal Çiçek
-                      </span>
-                    )}
                   </div>
 
                   <h4 

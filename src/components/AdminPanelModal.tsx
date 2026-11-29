@@ -309,7 +309,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
       campaignDiscountPercent: newProductHasCampaign ? 8 : undefined,
       image: newProductImage.trim(),
       description: newProductDescription.trim() || 'İzmir Bornova atölyemizde özenle tanzim edilen taze buket.',
-      height: '55 cm',
       vaseIncluded: newProductCategories.includes('vazo'),
       tags: newProductHasCampaign 
         ? ['Kısa Süreli Kampanyalı Ürün', 'Yeni Ürün', 'Aynı Gün Teslim'] 
@@ -1236,19 +1235,9 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                                         </h6>
 
                                         <div className="flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
-                                          {cartItem.product.stemCount && (
-                                            <span className="font-semibold text-rose-800 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">
-                                              🌸 {cartItem.product.stemCount} Dal Çiçek
-                                            </span>
-                                          )}
                                           <span className="bg-stone-100 px-2 py-0.5 rounded text-stone-700">
                                             {cartItem.product.vaseIncluded ? '🌸 Vazo Dahil' : '🌸 Lüks Ambalajlı Buket'}
                                           </span>
-                                          {cartItem.product.height && (
-                                            <span className="bg-stone-100 px-2 py-0.5 rounded text-stone-700">
-                                              📏 {cartItem.product.height}
-                                            </span>
-                                          )}
                                         </div>
                                       </div>
                                     </div>
@@ -3474,7 +3463,6 @@ const [newProductIsFeatured, setNewProductIsFeatured] = useState(false);
                         <span>{cartItem.quantity} Adet · {(cartItem.quantity * cartItem.product.price).toLocaleString('tr-TR')} ₺</span>
                       </div>
                       <div className="text-[11px] text-stone-500">
-                        {cartItem.product.stemCount ? `${cartItem.product.stemCount} Dal · ` : ''}
                         {cartItem.product.vaseIncluded ? 'Vazo Dahil' : 'Buket'}
                       </div>
                       {cartItem.selectedGifts && cartItem.selectedGifts.length > 0 && (

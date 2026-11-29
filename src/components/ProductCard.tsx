@@ -102,18 +102,6 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               ? (product.categories.filter(c => c !== 'icimden_geldi').map(c => categoryNames[c] || c).join(' · ') || 'Buket')
               : (categoryNames[product.category] || 'Buket')}
           </span>
-          {product.stemCount && (
-            <span className="hidden sm:inline-flex items-center gap-2">
-              <span aria-hidden="true" className="text-stone-300">·</span>
-              <span>{product.stemCount} Dal</span>
-            </span>
-          )}
-          {product.height && (
-            <span className="hidden sm:inline-flex items-center gap-2">
-              <span aria-hidden="true" className="text-stone-300">·</span>
-              <span>{product.height}</span>
-            </span>
-          )}
         </div>
 
         {/* Product Title */}
