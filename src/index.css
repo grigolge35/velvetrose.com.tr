@@ -141,3 +141,54 @@ body {
   }
 }
 
+/* Antrasit Gri Arka Plan Teması */
+body,
+.min-h-screen.bg-\[\#FAFAFA\] {
+  background-color: #26292E !important;
+}
+
+main > section {
+  background-color: #26292E !important;
+  border-color: #3A3F47 !important;
+}
+
+main > section#ekstra-hediyeler,
+main > section#cicek-rehberi {
+  background-color: #1F2227 !important;
+}
+
+main > section > div > div > h2,
+main > section > div > div > div > h2,
+main > section h2.font-display,
+main > section h3.font-display {
+  color: #F5F5F4 !important;
+}
+
+main > section > div > div > p,
+main > section > div > div > div > p,
+section#koleksiyon > div > div:not(.grid) > span,
+section#koleksiyon > div > div:not(.grid) > span strong,
+section#koleksiyon > div > div > p strong {
+  color: #D6D3D1 !important;
+}
+
+/* Kategori ikon çubuğu yazıları */
+section[aria-label="Gönderim Amacına Göre Kategoriler"] span {
+  color: #E7E5E4;
+}
+section[aria-label="Gönderim Amacına Göre Kategoriler"] button .bg-rose-700,
+section[aria-label="Gönderim Amacına Göre Kategoriler"] button span[class*="bg-"] {
+  color: #ffffff;
+}
+
+/* Kart içi başlıklar ve metinler koyu kalsın */
+main > section .bg-white h2,
+main > section .bg-white h3,
+main > section .bg-white p,
+main > section .bg-white .text-stone-500,
+main > section article h2,
+main > section article h3,
+main > section article p {
+  color: revert-layer !important;
+}
+
