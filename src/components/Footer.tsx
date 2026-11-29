@@ -361,6 +361,11 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Google Doğrulama ve Kurumsal Kurucu Beyanı */}
+        <div className="pt-4 mt-4 border-t border-stone-800/50 text-center text-[11px] text-stone-400 leading-relaxed">
+          Bu web sitesi (<strong className="text-stone-300 font-medium">velvetrose.com.tr</strong>) <strong className="text-stone-300 font-medium">Ayhan Yüksel</strong> tarafından kurulmuştur ve işletilmektedir.
+        </div>
+
       </div>
 
       <LegalPoliciesModal
