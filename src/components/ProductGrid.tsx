@@ -183,8 +183,8 @@ export const ProductGrid: React.FC = () => {
       if (popularityFilter === 'price_desc') {
         return b.price - a.price;
       }
-      // 'all' default: campaign and bestsellers prioritized
-      return (b.hasCampaign ? 1 : 0) - (a.hasCampaign ? 1 : 0) || (b.isBestSeller ? 1 : 0) - (a.isBestSeller ? 1 : 0);
+      // 'all' default: preserve newest-first order (en son eklenen ürün en başta)
+      return 0;
     });
   }, [filteredProducts, popularityFilter]);
 

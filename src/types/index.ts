@@ -34,6 +34,7 @@ export interface FlowerProduct {
   hasCampaign?: boolean;
   originalPrice?: number;
   campaignDiscountPercent?: number;
+  createdAt?: number;
 }
 
 export interface ExtraGift {

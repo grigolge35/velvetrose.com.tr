@@ -278,6 +278,22 @@ const SAMPLE_SECOND_ORDER: Order = {
 
 const INITIAL_ORDERS_SAMPLE: Order[] = [SAMPLE_SECOND_ORDER, SAMPLE_INITIAL_ORDER];
 
+const getProductSortScore = (p: FlowerProduct): number => {
+  if (typeof p.createdAt === 'number' && Number.isFinite(p.createdAt)) {
+    return p.createdAt;
+  }
+  const match = /^fl-(\d+)$/.exec(p.id || '');
+  if (match) {
+    const num = Number(match[1]);
+    if (num >= 1_000_000_000) return num;
+    return -num;
+  }
+  return 0;
+};
+
+const sortProductsNewestFirst = (list: FlowerProduct[]): FlowerProduct[] =>
+  [...list].sort((a, b) => getProductSortScore(b) - getProductSortScore(a));
+
 export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Ürünler: Firestore'dan gerçek zamanlı yüklenir.
   // localStorage sadece Firestore yüklenene kadar geçici önbellek (cache) olarak kullanılır.
@@ -286,10 +302,10 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const saved = localStorage.getItem('velvet_rose_products') || localStorage.getItem('flora_izmir_products');
       if (saved) {
         const parsed: FlowerProduct[] = JSON.parse(saved);
-        if (parsed.length > 0) return parsed;
+        if (parsed.length > 0) return sortProductsNewestFirst(parsed);
       }
     } catch { /* ignore */ }
-    return INITIAL_PRODUCTS;
+    return sortProductsNewestFirst(INITIAL_PRODUCTS);
   });
 
   // Load extra gifts
@@ -455,7 +471,9 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       collection(db, 'products'),
       (snapshot) => {
         if (cancelled) return;
-        const firestoreProducts = snapshot.docs.map(d => d.data() as FlowerProduct);
+        const firestoreProducts = sortProductsNewestFirst(
+          snapshot.docs.map(d => d.data() as FlowerProduct)
+        );
         setProducts(firestoreProducts);
         try {
           localStorage.setItem('velvet_rose_products', JSON.stringify(firestoreProducts));
@@ -747,8 +765,11 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // CRUD for Products — her işlem hem UI state'i hem Firestore'u günceller
   const addProduct = (product: FlowerProduct) => {
-    const clean = cleanForFirestore(product);
-    setProducts(prev => [clean, ...prev]);
+    const clean = cleanForFirestore({
+      ...product,
+      createdAt: product.createdAt ?? Date.now()
+    });
+    setProducts(prev => sortProductsNewestFirst([clean, ...prev]));
     setDoc(doc(db, 'products', clean.id), clean)
       .catch(err => console.error('Ürün eklenirken Firestore hatası:', err));
   };
