@@ -1,10 +1,12 @@
-import React from 'react';
-import { X, Star, Gift, Truck, CheckCircle2, ShieldCheck, Clock, Heart } from 'lucide-react';
+import React, { useRef } from 'react';
+import { X, Star, Gift, ShieldCheck, Heart, CreditCard } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { SafeImage } from './SafeImage';
+import { PaytrInstallmentTable } from './PaytrInstallmentTable';
 
 export const ProductDetailModal: React.FC = () => {
   const { selectedProductDetail, setSelectedProductDetail, startAddToCart, toggleFavorite, isFavorite } = useShop();
+  const installmentRef = useRef<HTMLDivElement>(null);
 
   if (!selectedProductDetail) {
     return null;
@@ -16,6 +18,10 @@ export const ProductDetailModal: React.FC = () => {
   const handleStartAdd = () => {
     setSelectedProductDetail(null);
     startAddToCart(product);
+  };
+
+  const scrollToInstallments = () => {
+    installmentRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -59,8 +65,9 @@ export const ProductDetailModal: React.FC = () => {
           </div>
         </div>
 
-        {/* Content Split: Left Image, Right Details */}
-        <div className="p-6 overflow-y-auto flex-1 grid grid-cols-1 sm:grid-cols-2 gap-8">
+        {/* Content Split: Left Image, Right Details + Installments Below */}
+        <div className="p-6 overflow-y-auto flex-1 space-y-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
           
           {/* Product Image */}
           <div className="relative aspect-square sm:aspect-auto rounded-xl bg-stone-100 overflow-hidden border border-stone-200">
@@ -145,6 +152,15 @@ export const ProductDetailModal: React.FC = () => {
                 </span>
               </div>
 
+              <button
+                type="button"
+                onClick={scrollToInstallments}
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-rose-700 hover:text-rose-800 underline underline-offset-2 mb-4 cursor-pointer"
+              >
+                <CreditCard className="w-3.5 h-3.5" />
+                <span>Kredi Kartı Taksit Seçeneklerini Gör</span>
+              </button>
+
               <p className="text-xs sm:text-sm text-stone-600 leading-relaxed mb-6 whitespace-pre-line">
                 {product.description}
               </p>
@@ -180,6 +196,26 @@ export const ProductDetailModal: React.FC = () => {
                 <Gift className="w-4 h-4" />
                 <span>Sepete Ekle & Ekstra Hediye Seç</span>
               </button>
+            </div>
+          </div>
+
+          </div>
+
+          {/* PayTR Installment Table */}
+          <div ref={installmentRef} className="pt-6 border-t border-stone-200">
+            <div className="flex items-center justify-between gap-2 mb-3">
+              <div className="flex items-center gap-2">
+                <CreditCard className="w-4 h-4 text-rose-700" />
+                <h3 className="text-sm font-semibold text-stone-900">
+                  Kredi Kartı Taksit Seçenekleri
+                </h3>
+              </div>
+              <span className="text-[11px] font-medium text-stone-500">
+                PayTR Güvencesiyle
+              </span>
+            </div>
+            <div className="bg-stone-50/70 rounded-xl p-3 border border-stone-200/80">
+              <PaytrInstallmentTable amount={product.price} />
             </div>
           </div>
 
