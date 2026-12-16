@@ -73,6 +73,38 @@ export const CheckoutModal: React.FC = () => {
   }, [availableStreets, streetAddress]);
 
   // Delivery timing
+  const toLocalIsoDate = (d: Date) => {
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${year}-${month}-${day}`;
+  };
+
+  const formatIsoToTurkishDate = (iso: string) => {
+    const parsed = new Date(`${iso}T12:00:00`);
+    if (Number.isNaN(parsed.getTime())) return iso;
+    return parsed.toLocaleDateString('tr-TR', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      weekday: 'long',
+    });
+  };
+
+  const minDateIso = useMemo(() => toLocalIsoDate(new Date()), []);
+  const maxDateIso = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 60);
+    return toLocalIsoDate(d);
+  }, []);
+  const defaultFutureIso = useMemo(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 2);
+    return toLocalIsoDate(d);
+  }, []);
+
+  const [deliveryDateMode, setDeliveryDateMode] = useState<'Bugün' | 'Yarın' | 'custom'>('Bugün');
+  const [customDateIso, setCustomDateIso] = useState<string>(defaultFutureIso);
   const [deliveryDate, setDeliveryDate] = useState('Bugün');
   const [deliveryTimeSlot, setDeliveryTimeSlot] = useState(DELIVERY_TIME_SLOTS[0]);
 
@@ -748,14 +780,43 @@ export const CheckoutModal: React.FC = () => {
                       Tarih
                     </label>
                     <select
-                      value={deliveryDate}
-                      onChange={(e) => setDeliveryDate(e.target.value)}
+                      value={deliveryDateMode}
+                      onChange={(e) => {
+                        const mode = e.target.value as 'Bugün' | 'Yarın' | 'custom';
+                        setDeliveryDateMode(mode);
+                        if (mode === 'custom') {
+                          setDeliveryDate(formatIsoToTurkishDate(customDateIso));
+                        } else {
+                          setDeliveryDate(mode);
+                        }
+                      }}
                       className="w-full text-xs bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-stone-800"
                     >
                       <option value="Bugün">Bugün (Aynı Gün Teslim)</option>
                       <option value="Yarın">Yarın</option>
-                      <option value="Haftasonu">Haftasonu Randevulu</option>
+                      <option value="custom">İleri Tarih Seç (Takvimden)</option>
                     </select>
+
+                    {deliveryDateMode === 'custom' && (
+                      <div className="mt-2">
+                        <input
+                          type="date"
+                          min={minDateIso}
+                          max={maxDateIso}
+                          value={customDateIso}
+                          onChange={(e) => {
+                            const val = e.target.value;
+                            if (!val) return;
+                            setCustomDateIso(val);
+                            setDeliveryDate(formatIsoToTurkishDate(val));
+                          }}
+                          className="w-full text-xs bg-white border border-rose-300 rounded-lg px-3 py-2 text-stone-800 focus:outline-none focus:ring-1 focus:ring-rose-600"
+                        />
+                        <p className="text-[11px] text-stone-500 mt-1">
+                          Seçilen Teslimat Günü: <strong className="text-rose-700">{deliveryDate}</strong>
+                        </p>
+                      </div>
+                    )}
                   </div>
 
                   <div>
