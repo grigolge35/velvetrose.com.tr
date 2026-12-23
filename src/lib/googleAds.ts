@@ -14,7 +14,12 @@ export function initGoogleTag(settings: GoogleAdsSettings): void {
   const primaryId = (settings.adsId || settings.ga4Id || '').trim();
   if (!primaryId) return;
 
-  if (loadedTagId !== primaryId && !document.getElementById('google-ads-gtag-script')) {
+  if (
+    loadedTagId !== primaryId &&
+    typeof window.gtag !== 'function' &&
+    !document.getElementById('google-ads-gtag-script') &&
+    !document.querySelector('script[src*="googletagmanager.com"]')
+  ) {
     const script = document.createElement('script');
     script.id = 'google-ads-gtag-script';
     script.async = true;
