@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { Navbar } from './components/Navbar';
 import { CategoryStoriesBar } from './components/CategoryStoriesBar';
@@ -20,9 +20,30 @@ import { ProductDetailModal } from './components/ProductDetailModal';
 import { ArticleModal } from './components/ArticleModal';
 import { WhatsAppFloatingButton } from './components/WhatsAppFloatingButton';
 import { ScrollNavButtons } from './components/ScrollNavButtons';
+import { LegalPolicyPage } from './components/LegalPolicyPage';
+import { LEGAL_PATH_TO_TAB } from './components/LegalPoliciesModal';
 
 function AppContent() {
   const { setActiveModal, placeOrder, products, setSelectedProductDetail } = useShop();
+  const [currentPath, setCurrentPath] = useState<string>(() =>
+    typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') || '/' : '/'
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(window.location.pathname.replace(/\/+$/, '') || '/');
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToPath = (path: string) => {
+    window.history.pushState({}, '', path);
+    setCurrentPath(path.replace(/\/+$/, '') || '/');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const activeLegalTab = LEGAL_PATH_TO_TAB[currentPath];
 
   useEffect(() => {
     // Google Ads / Merchant Center ürün bağlantısı (?urun=ID) desteği
@@ -103,10 +124,16 @@ function AppContent() {
 
       {/* Main Content Sections */}
       <main className="flex-1">
-        <CategoryStoriesBar />
-        <ProductGrid />
-        <ExtraGiftsShowcase />
-        <SeoArticlesSection />
+        {activeLegalTab ? (
+          <LegalPolicyPage activeTab={activeLegalTab} onNavigate={navigateToPath} />
+        ) : (
+          <>
+            <CategoryStoriesBar />
+            <ProductGrid />
+            <ExtraGiftsShowcase />
+            <SeoArticlesSection />
+          </>
+        )}
       </main>
 
       {/* Footer */}

@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { Phone, Mail, MapPin, Clock, Truck, ShieldCheck, Heart, MessageCircle, Instagram } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
-import { LegalPoliciesModal, LegalTab } from './LegalPoliciesModal';
+import { LegalPoliciesModal, LegalTab, LEGAL_TAB_TO_PATH } from './LegalPoliciesModal';
 
 export const Footer: React.FC = () => {
   const { setActiveModal, setSelectedCategory, activeDistricts } = useShop();
@@ -11,8 +11,10 @@ export const Footer: React.FC = () => {
   const [legalTab, setLegalTab] = useState<LegalTab>('mesafeli_satis');
 
   const openLegalTab = (tab: LegalTab) => {
-    setLegalTab(tab);
-    setLegalModalOpen(true);
+    const targetPath = LEGAL_TAB_TO_PATH[tab];
+    window.history.pushState({}, '', targetPath);
+    window.dispatchEvent(new PopStateEvent('popstate'));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleDiscreetAdminTrigger = () => {
@@ -259,34 +261,46 @@ export const Footer: React.FC = () => {
                   Sözleşme & Politikalar
                 </span>
                 <div className="space-y-1.5">
-                  <button
-                    type="button"
-                    onClick={() => openLegalTab('mesafeli_satis')}
+                  <a
+                    href={LEGAL_TAB_TO_PATH.mesafeli_satis}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLegalTab('mesafeli_satis');
+                    }}
                     className="block text-left text-stone-300 hover:text-rose-300 transition-colors cursor-pointer"
                   >
                     Mesafeli Satış Sözleşmesi
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openLegalTab('iptal_iade')}
+                  </a>
+                  <a
+                    href={LEGAL_TAB_TO_PATH.iptal_iade}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLegalTab('iptal_iade');
+                    }}
                     className="block text-left text-stone-300 hover:text-rose-300 transition-colors cursor-pointer"
                   >
                     İptal ve İade Politikası
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openLegalTab('teslimat')}
+                  </a>
+                  <a
+                    href={LEGAL_TAB_TO_PATH.teslimat}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLegalTab('teslimat');
+                    }}
                     className="block text-left text-stone-300 hover:text-rose-300 transition-colors cursor-pointer"
                   >
                     Teslimat Bilgileri
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openLegalTab('gizlilik')}
+                  </a>
+                  <a
+                    href={LEGAL_TAB_TO_PATH.gizlilik}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openLegalTab('gizlilik');
+                    }}
                     className="block text-left text-stone-300 hover:text-rose-300 transition-colors cursor-pointer"
                   >
                     Gizlilik Politikası & KVKK
-                  </button>
+                  </a>
                 </div>
               </li>
               <li className="pt-2 text-[11px] text-stone-500">
