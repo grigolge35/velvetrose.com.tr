@@ -269,7 +269,7 @@ export const ProductGrid: React.FC = () => {
         <BestSellersSlider />
 
         {/* Hızlı Gönderim Amacı & Kategori Çubuğu (Doğum Günü, Evlilik Yıldönümü, vb.) */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-thin">
+        <div id="urun-listesi" className="flex items-center gap-2 overflow-x-auto pb-2 mb-6 scrollbar-thin scroll-mt-24">
           {categoryFilters.map((cat) => {
             const isActive = selectedCategory === cat.id;
             const isCampaign = cat.id === 'kampanya';
@@ -306,7 +306,7 @@ export const ProductGrid: React.FC = () => {
               </>
             )}
           </span>
-          {activeFilterCount > 0 && !isFilterMenuOpen && (
+          {activeFilterCount > 0 && (
             <button
               onClick={handleResetFilters}
               className="text-rose-700 hover:underline font-medium"

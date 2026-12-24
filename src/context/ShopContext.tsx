@@ -786,7 +786,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const resetToDefaults = () => {
     setProducts(INITIAL_PRODUCTS);
     setExtraGifts(INITIAL_EXTRA_GIFTS);
-    setOrders([SAMPLE_INITIAL_ORDER]);
+    setOrders([]);
     setPaymentSettings(DEFAULT_PAYMENT_SETTINGS);
     resetDistrictsToDefault();
     localStorage.removeItem('velvet_rose_products');

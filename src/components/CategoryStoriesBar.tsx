@@ -63,7 +63,7 @@ export const CategoryStoriesBar: React.FC = () => {
 
   const handleSelect = (id: string) => {
     setSelectedCategory(id);
-    const el = document.getElementById('koleksiyon');
+    const el = document.getElementById('urun-listesi') || document.getElementById('koleksiyon');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
