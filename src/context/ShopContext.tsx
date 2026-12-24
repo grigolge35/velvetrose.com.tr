@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import { FlowerProduct, ExtraGift, CartItem, Order, SelectedGift, OrderStatus, Article, PaymentSettings, ActivePaymentGateway, IzmirDistrict, GoogleAdsSettings } from '../types';
 import { INITIAL_PRODUCTS } from '../data/initialProducts';
 import { INITIAL_EXTRA_GIFTS } from '../data/initialGifts';
@@ -123,166 +123,6 @@ interface ShopContextType {
 
 const ShopContext = createContext<ShopContextType | undefined>(undefined);
 
-const SAMPLE_INITIAL_ORDER: Order = {
-  id: 'IZM-3501',
-  createdAt: new Date(Date.now() - 1000 * 60 * 45).toISOString(), // 45 min ago
-  status: 'courier',
-  statusHistory: [
-    {
-      status: 'received',
-      title: 'Sipariş Alındı & Onaylandı',
-      timestamp: 'Bugün 10:15',
-      description: 'Siparişiniz İzmir Bornova atölyemize ulaştı ve çiçek ustamıza iletildi.',
-      completed: true
-    },
-    {
-      status: 'preparing',
-      title: 'Çiçek Atölyede Hazırlanıyor',
-      timestamp: 'Bugün 10:30',
-      description: 'Gördüğünüz tasarım doğrultusunda taze kesim güller ve yeşillikler özenle ambalajlanıyor.',
-      completed: true
-    },
-    {
-      status: 'courier',
-      title: 'Özel Çiçek Kuryesinde / Dağıtımda',
-      timestamp: 'Bugün 11:05',
-      description: 'Kuryemiz klimalı özel araçla teslimat adresine doğru hareket etti.',
-      completed: true
-    },
-    {
-      status: 'delivered',
-      title: 'Alıcıya Teslim Edildi',
-      timestamp: 'Tahmini: 11:45',
-      description: 'Güleryüzle teslimat yapılacak ve anında SMS ile bilgi verilecektir.',
-      completed: false
-    }
-  ],
-  items: [
-    {
-      cartItemId: 'sample-cart-1',
-      product: INITIAL_PRODUCTS[0],
-      quantity: 1,
-      selectedGifts: [
-        {
-          gift: INITIAL_EXTRA_GIFTS[0],
-          quantity: 1
-        },
-        {
-          gift: INITIAL_EXTRA_GIFTS[2],
-          quantity: 1
-        }
-      ]
-    }
-  ],
-  totalAmount: 2320,
-  recipient: {
-    name: 'Selin Yılmaz',
-    phone: '0532 987 65 43',
-    relationship: 'Sevgiliye'
-  },
-  sender: {
-    name: 'Murat Kaya',
-    phone: '0544 123 45 67',
-    email: 'murat@example.com',
-    isAnonymous: false
-  },
-  deliveryAddress: {
-    city: 'İzmir',
-    district: 'Karşıyaka',
-    neighborhood: 'Bostanlı',
-    streetAddress: 'Cemal Gürsel Caddesi No:142 Daire:6',
-    buildingNo: '142',
-    apartmentNo: '6',
-    addressDescription: 'Bostanlı İskelesi yakını, Deniz Palas Apt.'
-  },
-  deliveryDate: 'Bugün',
-  deliveryTimeSlot: 'Bugün 11:00 - 14:00 (Öğle Arası)',
-  cardNote: 'Gözlerinin değdiği her yer çiçek açıyor sevgilim. Hayatımın en güzel baharısın, iyi ki varsın!',
-  cardSenderName: 'Murat',
-  paymentMethod: 'credit_card',
-  paymentGateway: 'paytr',
-  installment: 1
-};
-
-const SAMPLE_SECOND_ORDER: Order = {
-  id: 'IZM-3502',
-  createdAt: new Date(Date.now() - 1000 * 60 * 15).toISOString(), // 15 min ago
-  status: 'preparing',
-  statusHistory: [
-    {
-      status: 'received',
-      title: 'Sipariş Alındı & Onaylandı',
-      timestamp: 'Bugün 11:10',
-      description: 'Sipariş Bornova atölyemize ulaştı ve çiçek ustasına atandı.',
-      completed: true
-    },
-    {
-      status: 'preparing',
-      title: 'Atölyede Hazırlanıyor',
-      timestamp: 'Bugün 11:20',
-      description: 'Phalaenopsis orkide özenle seçildi ve hediye ambalajı yapılıyor.',
-      completed: true
-    },
-    {
-      status: 'courier',
-      title: 'Kuryeye Teslim Edilecek',
-      timestamp: 'Bekleniyor: 12:30',
-      description: 'Karşıyaka ekspres kuryesine verilecek.',
-      completed: false
-    },
-    {
-      status: 'delivered',
-      title: 'Teslim Edildi',
-      timestamp: 'Tahmini: 14:00',
-      description: 'Alıcıya bizzat teslim edilecek.',
-      completed: false
-    }
-  ],
-  items: [
-    {
-      cartItemId: 'sample-cart-2',
-      product: INITIAL_PRODUCTS[1] || INITIAL_PRODUCTS[0],
-      quantity: 1,
-      selectedGifts: [
-        {
-          gift: INITIAL_EXTRA_GIFTS[1] || INITIAL_EXTRA_GIFTS[0],
-          quantity: 1
-        }
-      ]
-    }
-  ],
-  totalAmount: 1750,
-  recipient: {
-    name: 'Ayşe Demir',
-    phone: '0533 111 22 33',
-    relationship: 'Anneme'
-  },
-  sender: {
-    name: 'Mehmet Demir',
-    phone: '0542 333 44 55',
-    email: 'mehmet.demir@example.com',
-    isAnonymous: false
-  },
-  deliveryAddress: {
-    city: 'İzmir',
-    district: 'Karşıyaka',
-    neighborhood: 'Latife Hanım',
-    streetAddress: '7412. Sokak',
-    buildingNo: '18',
-    apartmentNo: '4',
-    addressDescription: 'TOKİ Konutları C-2 Blok, kapıda güvenlik mevcuttur.'
-  },
-  deliveryDate: 'Bugün',
-  deliveryTimeSlot: 'Bugün 14:00 - 17:00 (Öğleden Sonra)',
-  cardNote: 'Canım annem, yeni evin sana huzur ve mutluluk getirsin. Seni çok seviyoruz, iyi ki varsın!',
-  cardSenderName: 'Oğlun Mehmet',
-  paymentMethod: 'credit_card',
-  paymentGateway: 'ziraat',
-  installment: 3
-};
-
-const INITIAL_ORDERS_SAMPLE: Order[] = [SAMPLE_SECOND_ORDER, SAMPLE_INITIAL_ORDER];
-
 const getProductSortScore = (p: FlowerProduct): number => {
   if (typeof p.createdAt === 'number' && Number.isFinite(p.createdAt)) {
     return p.createdAt;
@@ -333,13 +173,17 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   });
 
-  // Orders
+  // Orders (Gerçek müşteri siparişleri — örnek/demo sipariş yok)
   const [orders, setOrders] = useState<Order[]>(() => {
     try {
       const saved = localStorage.getItem('velvet_rose_orders') || localStorage.getItem('flora_izmir_orders');
-      return saved ? JSON.parse(saved) : INITIAL_ORDERS_SAMPLE;
+      if (saved) {
+        const parsed: Order[] = JSON.parse(saved);
+        return parsed.filter(o => o.id !== 'IZM-3501' && o.id !== 'IZM-3502');
+      }
+      return [];
     } catch {
-      return INITIAL_ORDERS_SAMPLE;
+      return [];
     }
   });
 
@@ -541,6 +385,23 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       (err) => console.warn('Firestore hediyeler hatası:', err.message)
     );
 
+    // 3. Gerçek Siparişleri Firestore'dan ANINDA gerçek zamanlı dinle
+    const unsubOrders = onSnapshot(
+      collection(db, 'orders'),
+      (snapshot) => {
+        if (cancelled) return;
+        const firestoreOrders = snapshot.docs
+          .map(d => d.data() as Order)
+          .filter(o => o.id !== 'IZM-3501' && o.id !== 'IZM-3502')
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+        setOrders(firestoreOrders);
+        try {
+          localStorage.setItem('velvet_rose_orders', JSON.stringify(firestoreOrders));
+        } catch { /* ignore quota */ }
+      },
+      (err) => console.warn('Firestore siparişler hatası:', err.message)
+    );
+
     // 3. Arka planda ilk kurulum kontrolü (yalnızca meta yoksa ve koleksiyon tamamen boşsa seed et)
     const checkInitialSeed = async () => {
       try {
@@ -591,6 +452,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       cancelled = true;
       unsubProducts();
       unsubGifts();
+      unsubOrders();
     };
   }, []);
   // ─────────────────────────────────────────────────────────────────────────
@@ -723,12 +585,15 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
       ]
     };
 
-    setOrders(prev => [newOrder, ...prev]);
+    const cleanOrder = cleanForFirestore(newOrder);
+    setOrders(prev => [cleanOrder, ...prev]);
+    setDoc(doc(db, 'orders', cleanOrder.id), cleanOrder)
+      .catch(err => console.error('Sipariş Firestore kayıt hatası:', err));
     clearCart();
-    setActiveTrackingOrder(newOrder);
+    setActiveTrackingOrder(cleanOrder);
     setActiveModal('order_tracking');
-    trackGooglePurchase(googleAdsSettings, newOrder.id, newOrder.totalAmount);
-    return newOrder;
+    trackGooglePurchase(googleAdsSettings, cleanOrder.id, cleanOrder.totalAmount);
+    return cleanOrder;
   };
 
   // Track order by ID or phone number
@@ -755,30 +620,37 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const newIdx = statusOrder.indexOf(newStatus);
     const nowTime = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 
-    setOrders(prev => prev.map(order => {
-      if (order.id !== orderId) return order;
+    setOrders(prev => {
+      const updated = prev.map(order => {
+        if (order.id !== orderId) return order;
 
-      const updatedHistory = order.statusHistory.map(h => {
-        const hIdx = statusOrder.indexOf(h.status);
-        if (hIdx <= newIdx) {
+        const updatedHistory = order.statusHistory.map(h => {
+          const hIdx = statusOrder.indexOf(h.status);
+          if (hIdx <= newIdx) {
+            return {
+              ...h,
+              completed: true,
+              timestamp: h.completed ? h.timestamp : `Bugün ${nowTime}`
+            };
+          }
           return {
             ...h,
-            completed: true,
-            timestamp: h.completed ? h.timestamp : `Bugün ${nowTime}`
+            completed: false
           };
-        }
+        });
+
         return {
-          ...h,
-          completed: false
+          ...order,
+          status: newStatus,
+          statusHistory: updatedHistory
         };
       });
-
-      return {
-        ...order,
-        status: newStatus,
-        statusHistory: updatedHistory
-      };
-    }));
+      const changed = updated.find(o => o.id === orderId);
+      if (changed) {
+        setDoc(doc(db, 'orders', orderId), cleanForFirestore(changed)).catch(console.error);
+      }
+      return updated;
+    });
 
     // If currently tracked order is this one, update activeTrackingOrder
     if (activeTrackingOrder?.id === orderId) {
@@ -804,6 +676,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   // Delete order (Florist Admin action)
   const deleteOrder = (orderId: string) => {
     setOrders(prev => prev.filter(o => o.id !== orderId));
+    deleteDoc(doc(db, 'orders', orderId))
+      .catch(err => console.error('Sipariş silinirken Firestore hatası:', err));
     if (activeTrackingOrder?.id === orderId) {
       setActiveTrackingOrder(null);
     }
